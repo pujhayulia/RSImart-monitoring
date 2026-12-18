@@ -7,7 +7,7 @@
 //    lain yang login ke web tetap ditolak server walau tahu password di atas.
 import { doc, setDoc, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
-import { formatDate, formatRupiah, escapeHtml, isDateStrInRange, todayIso } from './utils.js';
+import { formatDate, formatRupiah, escapeHtml, isDateStrInRange, todayIso, wireDatePresets } from './utils.js';
 import { logActivity } from './activity-log.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 
@@ -173,4 +173,5 @@ export function initVaEvents() {
   document.getElementById('btnCancelVa').addEventListener('click', () => document.getElementById('vaFormPanel').classList.remove('open'));
   document.getElementById('btnSaveVa').addEventListener('click', saveVa);
   document.getElementById('btnDownloadVa').addEventListener('click', downloadLaporanVa);
+  wireDatePresets('vaFilterDari', 'vaFilterSampai');
 }

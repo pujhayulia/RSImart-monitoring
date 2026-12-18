@@ -5,7 +5,7 @@ import {
   collection, addDoc, deleteDoc, doc, updateDoc, query, orderBy, limit, onSnapshot, serverTimestamp, writeBatch
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
-import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, timestampToLocalDateIso, escapeHtml, monthRange } from './utils.js';
+import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, timestampToLocalDateIso, escapeHtml, monthRange, wireDatePresets } from './utils.js';
 import { logActivity } from './activity-log.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 import { cariMasterBarang } from './ui-master-barang.js';
@@ -745,6 +745,7 @@ export function initPembelianEvents() {
   document.getElementById('pembelianFilterSampai').value = sampai;
   document.getElementById('pembelianFilterDari').addEventListener('change', renderPembelian);
   document.getElementById('pembelianFilterSampai').addEventListener('change', renderPembelian);
+  wireDatePresets('pembelianFilterDari', 'pembelianFilterSampai', renderPembelian);
   document.getElementById('pembelianFilterDapur').addEventListener('input', renderPembelian);
   document.getElementById('pembelianFilterBelumLengkap').addEventListener('change', renderPembelian);
   document.getElementById('pembelianFilterArsip').addEventListener('change', renderPembelian);

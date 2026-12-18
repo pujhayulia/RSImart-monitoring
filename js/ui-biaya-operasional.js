@@ -6,7 +6,7 @@ import {
   collection, addDoc, deleteDoc, doc, updateDoc, query, orderBy, limit, onSnapshot, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
-import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, escapeHtml, monthRange } from './utils.js';
+import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, escapeHtml, monthRange, wireDatePresets } from './utils.js';
 import { logActivity } from './activity-log.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 
@@ -223,6 +223,7 @@ export function initBiayaOperasionalEvents() {
   document.getElementById('biayaOpFilterSampai').value = sampai;
   document.getElementById('biayaOpFilterDari').addEventListener('change', renderBiayaOperasional);
   document.getElementById('biayaOpFilterSampai').addEventListener('change', renderBiayaOperasional);
+  wireDatePresets('biayaOpFilterDari', 'biayaOpFilterSampai', renderBiayaOperasional);
   document.getElementById('biayaOpFilterArsip').addEventListener('change', renderBiayaOperasional);
   document.getElementById('btnBiayaOpFilterReset').addEventListener('click', () => {
     document.getElementById('biayaOpFilterDari').value = '';

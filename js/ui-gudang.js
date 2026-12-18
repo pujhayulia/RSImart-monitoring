@@ -2,7 +2,7 @@
 import { doc, setDoc, getDoc, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
 import { ICONS, PRODUK_NON_GALON, SEED_DATE, SEED_GUDANG } from './data.js';
-import { formatDate, escapeHtml, isDateStrInRange } from './utils.js';
+import { formatDate, escapeHtml, isDateStrInRange, wireDatePresets } from './utils.js';
 import { logActivity } from './activity-log.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 
@@ -189,4 +189,5 @@ export function downloadLaporanGudang() {
 
 export function initGudangReportEvents() {
   document.getElementById('btnDownloadGudang').addEventListener('click', downloadLaporanGudang);
+  wireDatePresets('gudangFilterDari', 'gudangFilterSampai');
 }

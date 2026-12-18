@@ -7,7 +7,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
 import { KOPERASI_INFO, cariAlamatSppg } from './data.js';
-import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, escapeHtml, todayIso, monthRange } from './utils.js';
+import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, escapeHtml, todayIso, monthRange, wireDatePresets } from './utils.js';
 import { logActivity } from './activity-log.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 import { printReport, simpanSebagaiGambar } from './print-report.js';
@@ -684,6 +684,7 @@ export function initDistribusiSppgEvents() {
   document.getElementById('sppgFilterSampai').value = sampai;
   document.getElementById('sppgFilterDari').addEventListener('change', renderDistribusiSppg);
   document.getElementById('sppgFilterSampai').addEventListener('change', renderDistribusiSppg);
+  wireDatePresets('sppgFilterDari', 'sppgFilterSampai', renderDistribusiSppg);
   document.getElementById('sppgFilterDapur').addEventListener('input', renderDistribusiSppg);
   document.getElementById('btnSppgFilterReset').addEventListener('click', () => {
     document.getElementById('sppgFilterDari').value = '';

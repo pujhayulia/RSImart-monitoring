@@ -11,7 +11,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
 import { KOPERASI_INFO } from './data.js';
-import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, escapeHtml, todayIso, monthRange } from './utils.js';
+import { formatRupiah, formatDate, formatTimestamp, isDateStrInRange, escapeHtml, todayIso, monthRange, wireDatePresets } from './utils.js';
 import { logActivity } from './activity-log.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 import { printReport, simpanSebagaiGambar } from './print-report.js';
@@ -1926,6 +1926,7 @@ export function initPoSppgEvents() {
   ['poFilterStatus', 'poFilterDari', 'poFilterSampai'].forEach(id => {
     document.getElementById(id).addEventListener('change', renderPoSppg);
   });
+  wireDatePresets('poFilterDari', 'poFilterSampai', renderPoSppg);
   document.getElementById('poFilterDapur').addEventListener('input', renderPoSppg);
   document.getElementById('poFilterArsip').addEventListener('change', renderPoSppg);
   document.getElementById('btnPoFilterReset').addEventListener('click', () => {

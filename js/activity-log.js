@@ -6,7 +6,7 @@
 // jejaknya tetap ada di log ini).
 import { collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { state } from './state.js';
-import { formatTimestamp, isTimestampInRange, escapeHtml } from './utils.js';
+import { formatTimestamp, isTimestampInRange, escapeHtml, wireDatePresets } from './utils.js';
 
 const ACTION_LABEL = { tambah: 'Tambah', ubah: 'Ubah', hapus: 'Hapus' };
 
@@ -101,6 +101,7 @@ export function initActivityLogEvents() {
     document.getElementById(id).addEventListener('change', renderActivityLog);
   });
   document.getElementById('aktivitasFilterOleh').addEventListener('input', renderActivityLog);
+  wireDatePresets('aktivitasFilterDari', 'aktivitasFilterSampai', renderActivityLog);
   document.getElementById('btnAktivitasFilterReset').addEventListener('click', () => {
     document.getElementById('aktivitasFilterModul').value = 'all';
     document.getElementById('aktivitasFilterAksi').value = 'all';

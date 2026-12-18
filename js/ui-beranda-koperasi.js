@@ -1,6 +1,6 @@
 // ---------- Beranda Koperasi: ringkasan pembelian & distribusi ke SPPG ----------
 import { state } from './state.js';
-import { formatRupiah, monthRange } from './utils.js';
+import { formatRupiah, monthRange, wireDatePresets } from './utils.js';
 import { computePembelianSummary } from './ui-pembelian.js';
 import { computeDistribusiSppgSummary } from './ui-distribusi-sppg.js';
 import { renderRingkasanKeuanganKoperasi } from './ui-laporan-keuangan-koperasi.js';
@@ -71,6 +71,7 @@ export function initBerandaKoperasiEvents() {
 
   document.getElementById('kopKeuanganFilterDari').addEventListener('change', renderBerandaKoperasi);
   document.getElementById('kopKeuanganFilterSampai').addEventListener('change', renderBerandaKoperasi);
+  wireDatePresets('kopKeuanganFilterDari', 'kopKeuanganFilterSampai', renderBerandaKoperasi);
   document.getElementById('btnKopKeuanganFilterReset').addEventListener('click', () => {
     document.getElementById('kopKeuanganFilterDari').value = '';
     document.getElementById('kopKeuanganFilterSampai').value = '';

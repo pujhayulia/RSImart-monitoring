@@ -3,7 +3,7 @@
 // widget ringkasan di Beranda Koperasi maupun halaman Laporan Keuangan Koperasi ini,
 // supaya angkanya selalu konsisten di kedua tempat.
 import { state } from './state.js';
-import { formatRupiah, formatDate, isDateStrInRange, escapeHtml, monthRange } from './utils.js';
+import { formatRupiah, formatDate, isDateStrInRange, escapeHtml, monthRange, wireDatePresets } from './utils.js';
 import { notaInRange, flattenItems, itemNilai, notaTotalNilai, jamKirimLabel } from './ui-distribusi-sppg.js';
 import { computeMarginKotor } from './ui-po-sppg.js';
 import { biayaOperasionalInRange } from './ui-biaya-operasional.js';
@@ -253,6 +253,7 @@ export function initLaporanKeuanganKoperasiEvents() {
   document.getElementById('lkFilterSampai').value = sampai;
   document.getElementById('lkFilterDari').addEventListener('change', renderLaporanKeuanganKoperasi);
   document.getElementById('lkFilterSampai').addEventListener('change', renderLaporanKeuanganKoperasi);
+  wireDatePresets('lkFilterDari', 'lkFilterSampai', renderLaporanKeuanganKoperasi);
   document.getElementById('lkCariBahan').addEventListener('input', renderLaporanKeuanganKoperasi);
   document.getElementById('btnLkFilterReset').addEventListener('click', () => {
     document.getElementById('lkFilterDari').value = '';

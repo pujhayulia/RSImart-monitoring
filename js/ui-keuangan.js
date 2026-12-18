@@ -1,6 +1,6 @@
 // ---------- Rekap Keuangan (dihitung otomatis dari data pengiriman) ----------
 import { state } from './state.js';
-import { formatRupiah, formatDate, isDateStrInRange, escapeHtml } from './utils.js';
+import { formatRupiah, formatDate, isDateStrInRange, escapeHtml, wireDatePresets } from './utils.js';
 import { renderDistItemHtml, wireDistItemActions } from './ui-dist-item.js';
 import { downloadCsv, dateRangeFileTag } from './csv-export.js';
 
@@ -134,4 +134,5 @@ export function initKeuanganReportEvents() {
   ['keuanganFilterDari', 'keuanganFilterSampai'].forEach(id => {
     document.getElementById(id).addEventListener('change', renderKeuangan);
   });
+  wireDatePresets('keuanganFilterDari', 'keuanganFilterSampai', renderKeuangan);
 }

@@ -353,6 +353,12 @@ select:focus, input:focus, textarea:focus{
 .date-filter-row input[type="date"]{font-size:12.5px;padding:8px 10px;}
 .date-filter-row input[type="text"]{font-size:12.5px;padding:8px 10px;flex:1;min-width:220px;}
 .date-filter-sep{color:var(--muted);font-size:12px;}
+.date-preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.date-preset-btn{
+  background:#fff;border:1px solid var(--line);color:var(--blue);font-weight:600;font-size:12px;
+  padding:5px 10px;border-radius:999px;cursor:pointer;
+}
+.date-preset-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
 .activity-filter-row select,.activity-filter-row input[type="text"]{font-size:12.5px;padding:8px 10px;}
 .activity-filter-row input[type="text"]{width:170px;}
 .activity-filter-row select{width:auto;}
