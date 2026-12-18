@@ -25,6 +25,7 @@ export const MODULES = {
       distribusisppg: 'Distribusi ke SPPG',
       biayaoperasional: 'Biaya Operasional',
       laporankeuangan: 'Laporan Keuangan Koperasi',
+      pengeluaranbarang: 'Pengeluaran per Jenis Barang',
       masterbarang: 'Master Barang',
       supplier: 'Data Supplier',
       stokbarang: 'Stok Barang',
