@@ -199,6 +199,7 @@
         <a href="#/koperasi/distribusisppg" class="sidebar-link" data-module="koperasi" data-page="distribusisppg"><span class="sidebar-link-icon">🥬</span>Distribusi ke SPPG</a>
         <a href="#/koperasi/biayaoperasional" class="sidebar-link" data-module="koperasi" data-page="biayaoperasional"><span class="sidebar-link-icon">🚛</span>Biaya Operasional</a>
         <a href="#/koperasi/laporankeuangan" class="sidebar-link" data-module="koperasi" data-page="laporankeuangan"><span class="sidebar-link-icon">📊</span>Laporan Keuangan Koperasi</a>
+        <a href="#/koperasi/pengeluaranbarang" class="sidebar-link" data-module="koperasi" data-page="pengeluaranbarang"><span class="sidebar-link-icon">🧾</span>Pengeluaran per Jenis Barang</a>
         <a href="#/koperasi/masterbarang" class="sidebar-link" data-module="koperasi" data-page="masterbarang"><span class="sidebar-link-icon">📦</span>Master Barang</a>
         <a href="#/koperasi/supplier" class="sidebar-link" data-module="koperasi" data-page="supplier"><span class="sidebar-link-icon">🏪</span>Data Supplier</a>
         <a href="#/koperasi/stokbarang" class="sidebar-link" data-module="koperasi" data-page="stokbarang"><span class="sidebar-link-icon">🗃️</span>Stok Barang</a>
@@ -689,7 +690,12 @@
             <a class="quick-link-card" href="#/koperasi/laporankeuangan">
               <span class="quick-link-icon">📊</span>
               <span class="quick-link-title">Laporan Keuangan Koperasi</span>
-              <span class="quick-link-desc">Rincian transaksi, breakdown, unduh PDF/CSV.</span>
+              <span class="quick-link-desc">Rincian transaksi, margin &amp; profit, unduh PDF/CSV.</span>
+            </a>
+            <a class="quick-link-card" href="#/koperasi/pengeluaranbarang">
+              <span class="quick-link-icon">🧾</span>
+              <span class="quick-link-title">Pengeluaran per Jenis Barang</span>
+              <span class="quick-link-desc">Cari total belanja per nama bahan untuk gambaran kebutuhan stok.</span>
             </a>
           </div>
         </section>
@@ -1025,22 +1031,6 @@
             <button type="button" class="filter-reset" id="btnLkFilterReset">Reset</button>
           </div>
 
-          <div class="section-head section-head--sub">
-            <h3>Pengeluaran per Jenis Barang</h3>
-            <p>Ikut rentang tanggal di atas — atur tanggalnya, lalu cari nama bahan untuk lihat total jumlah yang dibeli di periode itu. Buat gambaran kebutuhan stok ke depan.</p>
-          </div>
-          <div class="date-filter-row">
-            <input type="text" id="lkCariBahan" placeholder="Cari nama bahan... (mis. minyak goreng)">
-          </div>
-          <div class="fin-panel">
-            <div class="fin-head">
-              <div>Barang</div>
-              <div>Jumlah Dibeli</div>
-              <div>Total</div>
-            </div>
-            <div id="lkBreakdownPengeluaran"></div>
-          </div>
-
           <div class="totals-row koperasi-totals koperasi-totals--3col">
             <div class="total-card">
               <div class="lbl">Total Pemasukan</div>
@@ -1103,6 +1093,45 @@
               <div>Total</div>
             </div>
             <div id="lkBreakdownPemasukan"></div>
+          </div>
+        </section>
+
+        <!-- PENGELUARAN PER JENIS BARANG -->
+        <section class="page" data-module="koperasi" data-page="pengeluaranbarang" id="page-koperasi-pengeluaranbarang">
+          <div class="section-head">
+            <div class="eyebrow">Koperasi Yayasan</div>
+            <h2>Pengeluaran per Jenis Barang</h2>
+            <p>Total belanja per nama bahan dalam periode ini — buat gambaran kebutuhan stok ke depan. Dipecah dari Laporan Keuangan Koperasi supaya halaman laporan tetap ringkas.</p>
+          </div>
+
+          <div class="date-filter-row">
+            <input type="date" id="pkbFilterDari" aria-label="Dari tanggal">
+            <span class="date-filter-sep">–</span>
+            <input type="date" id="pkbFilterSampai" aria-label="Sampai tanggal">
+            <button type="button" class="filter-reset" id="btnPkbFilterReset">Reset</button>
+          </div>
+          <div class="date-filter-row">
+            <input type="text" id="pkbCariBahan" placeholder="Cari nama bahan... (mis. minyak goreng)">
+          </div>
+
+          <div class="totals-row koperasi-totals koperasi-totals--1col">
+            <div class="total-card amber">
+              <div class="lbl">Total Pengeluaran</div>
+              <div class="val" id="pkbTotalPengeluaran">–</div>
+            </div>
+          </div>
+
+          <div class="fin-panel">
+            <div class="fin-head">
+              <div>Barang</div>
+              <div>Jumlah Dibeli</div>
+              <div>Total</div>
+            </div>
+            <div id="pkbBreakdown"></div>
+          </div>
+
+          <div class="laporan-download-row">
+            <button type="button" class="btn-ghost" id="btnDownloadPkbCsv">⬇ Download (CSV/Excel)</button>
           </div>
         </section>
 
@@ -1453,6 +1482,6 @@
   </div>
 </div><!-- /mainApp -->
 
-<script type="module" src="js/main.js?v=78"></script>
+<script type="module" src="js/main.js?v=79"></script>
 </body>
 </html>

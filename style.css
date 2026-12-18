@@ -348,6 +348,7 @@ select:focus, input:focus, textarea:focus{
 
 /* KOPERASI BAHAN MAKANAN */
 .koperasi-totals{grid-template-columns:repeat(2,1fr);max-width:480px;}
+.koperasi-totals--1col{grid-template-columns:1fr;max-width:240px;}
 .koperasi-totals--3col{grid-template-columns:repeat(3,1fr);max-width:640px;}
 .date-filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
 .date-filter-row input[type="date"]{font-size:12.5px;padding:8px 10px;}

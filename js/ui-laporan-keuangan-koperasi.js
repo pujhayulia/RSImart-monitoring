@@ -67,8 +67,9 @@ function buildLedger(data) {
   return ledger;
 }
 
-/** Total belanja per nama barang dalam periode ini — dipakai juga untuk gambaran kebutuhan stok ke depan (lihat lkCariBahan). */
-function buildBreakdownPengeluaran(pembelian) {
+/** Total belanja per nama barang dalam periode ini — dipakai juga di modul Pengeluaran per Jenis Barang
+ * (lihat ui-pengeluaran-barang.js) & tabel breakdown di PDF Laporan Keuangan. */
+export function buildBreakdownPengeluaran(pembelian) {
   const map = {};
   pembelian.forEach(it => {
     const key = it.namaBarang || 'Lainnya';
@@ -77,18 +78,6 @@ function buildBreakdownPengeluaran(pembelian) {
     map[key].total += typeof it.harga === 'number' ? it.harga : 0;
   });
   return Object.values(map).sort((a, b) => b.total - a.total);
-}
-
-function breakdownPengeluaranRowsHtml(rows) {
-  return rows.length === 0
-    ? `<div class="empty-state">Tidak ada barang yang cocok.</div>`
-    : rows.map(r => `
-      <div class="fin-row">
-        <div class="fin-name">${escapeHtml(r.nama)}</div>
-        <div class="fin-qty">${r.jumlah} ${escapeHtml(r.satuan)}</div>
-        <div class="fin-total">${formatRupiah(r.total)}</div>
-      </div>
-    `).join('');
 }
 
 function buildBreakdownPemasukan(notaList) {
@@ -169,10 +158,6 @@ export function renderLaporanKeuanganKoperasi() {
       </div>
     `).join('');
 
-  const cariBahan = (document.getElementById('lkCariBahan')?.value || '').trim().toLowerCase();
-  let breakdownPengeluaran = buildBreakdownPengeluaran(data.pembelian);
-  if (cariBahan) breakdownPengeluaran = breakdownPengeluaran.filter(r => r.nama.toLowerCase().includes(cariBahan));
-  document.getElementById('lkBreakdownPengeluaran').innerHTML = breakdownPengeluaranRowsHtml(breakdownPengeluaran);
   document.getElementById('lkBreakdownPemasukan').innerHTML = finRowsHtml(buildBreakdownPemasukan(data.notaList));
 }
 
@@ -254,11 +239,9 @@ export function initLaporanKeuanganKoperasiEvents() {
   document.getElementById('lkFilterDari').addEventListener('change', renderLaporanKeuanganKoperasi);
   document.getElementById('lkFilterSampai').addEventListener('change', renderLaporanKeuanganKoperasi);
   wireDatePresets('lkFilterDari', 'lkFilterSampai', renderLaporanKeuanganKoperasi);
-  document.getElementById('lkCariBahan').addEventListener('input', renderLaporanKeuanganKoperasi);
   document.getElementById('btnLkFilterReset').addEventListener('click', () => {
     document.getElementById('lkFilterDari').value = '';
     document.getElementById('lkFilterSampai').value = '';
-    document.getElementById('lkCariBahan').value = '';
     renderLaporanKeuanganKoperasi();
   });
   document.getElementById('btnDownloadLkCsv').addEventListener('click', downloadLaporanKeuanganCsv);

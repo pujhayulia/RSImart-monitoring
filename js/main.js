@@ -29,6 +29,7 @@ import { renderBerandaKoperasi, initBerandaKoperasiEvents } from './ui-beranda-k
 import {
   computeKoperasiKeuangan, renderLaporanKeuanganKoperasi, initLaporanKeuanganKoperasiEvents
 } from './ui-laporan-keuangan-koperasi.js';
+import { renderPengeluaranBarang, initPengeluaranBarangEvents } from './ui-pengeluaran-barang.js';
 import { watchActivityLog, initActivityLogEvents } from './activity-log.js';
 import { initBuktiBayarEvents } from './ui-bukti-bayar.js';
 import { watchMasterBarang, initMasterBarangEvents } from './ui-master-barang.js';
@@ -92,6 +93,7 @@ function initEvents() {
   initDistribusiSppgEvents();
   initBerandaKoperasiEvents();
   initLaporanKeuanganKoperasiEvents();
+  initPengeluaranBarangEvents();
   initActivityLogEvents();
   initBackupEvents();
   initBuktiBayarEvents();
@@ -115,6 +117,7 @@ function onDistribusiChange() {
 function onKoperasiDataChange() {
   renderBerandaKoperasi();
   renderLaporanKeuanganKoperasi();
+  renderPengeluaranBarang();
   renderLandingStats();
   refreshPoOptions();
   renderPembelian(); // ikut menyegarkan saran harga (dari Master Barang) & datalist toko (dari Data Supplier)
@@ -163,6 +166,7 @@ async function init() {
     if (module === 'rsi' && page === 'beranda') renderBeranda();
     if (module === 'koperasi' && page === 'beranda') renderBerandaKoperasi();
     if (module === 'koperasi' && page === 'laporankeuangan') renderLaporanKeuanganKoperasi();
+    if (module === 'koperasi' && page === 'pengeluaranbarang') renderPengeluaranBarang();
     if (module === 'koperasi' && page === 'distribusisppg' && state.poPrefill) {
       prefillFromPo(state.poPrefill);
       state.poPrefill = null;
